@@ -1,0 +1,30 @@
+.project-analysis-progress {
+  margin-bottom: 20px;
+}
+.project-analysis-progress .busy-status {
+  margin: 0;
+}
+.project-analysis-progress .text-button {
+  display: inline-flex;
+  margin-top: 10px;
+  min-height: 32px;
+  color: #6230a8;
+}
+.project-analysis-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+.project-analysis-counts > span {
+  border: 1px solid #dfd1f1;
+  background: white;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .project-analysis-progress .busy-status {
+    padding: 14px;
+  }
+}

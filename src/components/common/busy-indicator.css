@@ -1,0 +1,68 @@
+.busy-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: busy-spin 0.8s linear infinite;
+}
+.busy-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+  padding: 17px 18px;
+  margin: 16px 0;
+  background: #f6f1ff;
+  border: 1px solid #ded0f6;
+  border-radius: 12px;
+  color: #6830b9;
+}
+.busy-status > .busy-spinner {
+  margin-top: 3px;
+}
+.busy-status-copy {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.busy-status-copy > strong {
+  display: block;
+  color: #442d63;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.busy-status-detail {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #655373;
+}
+.busy-status progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 12px;
+  accent-color: #7438e9;
+}
+.button[aria-busy='true'] {
+  white-space: normal;
+}
+.upload-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+@keyframes busy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .busy-spinner {
+    animation: none;
+  }
+}

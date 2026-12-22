@@ -1,0 +1,13 @@
+.analysis-item-heading {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.analysis-progress-body > p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .analysis-progress-item {
+    padding: 16px 14px;
+    gap: 10px;
+  }
+}
