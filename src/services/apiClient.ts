@@ -19,8 +19,8 @@ interface AuthResponse {
   accessToken: string;
   user: User;
 }
-export async function login(email: string, password: string, code?: string) {
-  const { data } = await api.post<AuthResponse>('/auth/login', { email, password, code });
+export async function login(email: string, password: string /* , code?: string */) {
+  const { data } = await api.post<AuthResponse>('/auth/login', { email, password /* , code */ });
   sessionGeneration++;
   accessToken = data.accessToken;
   queryClient.clear();

@@ -16,7 +16,7 @@ import { useSession } from '../../store/session';
 const schema = z.object({
   email: z.email('Enter a valid email address.'),
   password: z.string().min(1, 'Enter your password.'),
-  code: z.string().max(100).optional(),
+  // code: z.string().max(100).optional(),
 });
 export default function Login() {
   const user = useSession((s) => s.user);
@@ -24,7 +24,7 @@ export default function Login() {
   const [show, setShow] = useState(false);
   const [help, setHelp] = useState(false);
   const [error, setError] = useState('');
-  const [useCode, setUseCode] = useState(false);
+  // const [useCode, setUseCode] = useState(false);
   const {
     register,
     handleSubmit,
@@ -118,11 +118,11 @@ export default function Login() {
             onSubmit={handleSubmit(async (values) => {
               setError('');
               try {
-                await login(values.email, values.password, values.code);
+                await login(values.email, values.password /* , values.code */);
                 navigate('/');
               } catch (e) {
                 setError(errorMessage(e));
-                if (errorMessage(e).toLowerCase().includes('authenticator')) setUseCode(true);
+                // if (errorMessage(e).toLowerCase().includes('authenticator')) setUseCode(true);
               }
             })}
           >
@@ -181,7 +181,7 @@ export default function Login() {
                 Forgot password?
               </button>
             </div>
-            {useCode ? (
+            {/* {useCode ? (
               <TextField
                 label="Authenticator or recovery code"
                 autoComplete="one-time-code"
@@ -191,7 +191,7 @@ export default function Login() {
               <button className="text-button" type="button" onClick={() => setUseCode(true)}>
                 Use authenticator verification
               </button>
-            )}
+            )} */}
             <button className="button login-submit" disabled={isSubmitting}>
               {isSubmitting ? 'Signing in…' : 'Sign in to your workspace'}
               <Icon name="arrow" size={18} />
